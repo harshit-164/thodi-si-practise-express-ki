@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>My App</title>
+</head>
+<body>
+    <div class="min-h-screen bg-zinc-950 text-white p-8">
+
+  <!-- App Container -->
+  <div class="max-w-4xl mx-auto">
+
+    <!-- Heading -->
+    <h1 class="text-4xl font-bold mb-8 text-center">
+      My Notes
+    </h1>
+
+    
+      <form action="/create" method="post">
+         <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 shadow-xl">
+     
+           
+           <input
+             type="text"
+             placeholder="Enter note title..."
+             name="title"
+             class="w-full px-4 py-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent mb-4"
+           />
+     
+           
+           <textarea
+             rows="6"
+             placeholder="Write your note here..."
+             name="content"
+             class="w-full px-4 py-3 rounded-xl bg-zinc-800 border border-zinc-700 outline-none resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent mb-4"
+           ></textarea>
+     
+           
+           <button
+           type="submit"
+             class="w-full bg-blue-600 hover:bg-blue-700 transition-all duration-300 py-3 rounded-xl font-semibold"
+           >
+             Save Note
+           </button>
+     
+         </div>
+     </form>
+
+    
+
+    <div class="mt-10">
+
+      <h2 class="text-2xl font-semibold mb-6">
+        Saved Notes
+      </h2>
+
+      <!-- Notes Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <% if (files.length > 0) { %>
+            <% files.forEach( function (val){ %>
+                <!-- Single Card -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 hover:border-blue-500 transition-all duration-300">
+        
+                  <h3 class="text-xl font-bold mb-3">
+                    <%= val %>
+                  </h3>
+        
+                  <p class="text-zinc-400 line-clamp-5">
+                    File name: <%= val %>
+                  </p>
+        
+                  <div class="mt-4 flex justify-between items-center">
+                    <span class="text-sm text-zinc-500">
+                      <!-- placeholder date -->
+                      --
+                    </span>
+                    <a href="/edit/<%= val %>" class="text-blue-300 hover:text-blue-500 cursor-pointer bg-none">edit</a>
+
+                    <a href="./files/<%= val %>" class="text-green-300 hover:text-red-500 cursor-pointer bg-none">read more</a>
+        
+                    <form action="/delete" method="post" style="display: inline;">
+                        <input type="hidden" name="filename" value="<%= val %>">
+                        <button 
+                        type="submit"
+                        class="text-red-400 hover:text-red-500 cursor-pointer border-none bg-none"
+                        >
+                            Delete
+                        </button>
+                    </form>
+                  </div>
+        
+                </div>
+    
+          <%  }) %>
+
+     <% }else { %>
+            <p class="text-zinc-500 col-span-full text-center">
+                No notes found. Start by creating a new note!
+            </p>
+     <%   } %>
+
+
+
+        <!-- More cards will come from EJS loop -->
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+    
+
+</body>
+</html>

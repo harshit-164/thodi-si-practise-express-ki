@@ -1,0 +1,1 @@
+Client-Side Interactivity: Runs directly inside user browsers to process form inputs, display dropdown menus, and animate elements without forcing full page reloads.

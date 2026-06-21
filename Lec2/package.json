@@ -1,0 +1,20 @@
+{
+  "name": "hululu",
+  "version": "1.0.0",
+  "description": "bhai padh le",
+  "main": "console.log(\"Hello World\");",
+  "scripts": {
+    "test": "console.log(\"Hello Ji\");"
+  },
+  "repository": {
+    "type": "git",
+    "url": "nhi pta"
+  },
+  "keywords": [
+    "ja",
+    "yha",
+    "se"
+  ],
+  "author": "Harshit Trivedi",
+  "license": "MIT"
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-black/70 text-white">
+
+    <!-- Header -->
+    <div class="max-w-7xl mx-auto px-2 py-4">
+
+        <div class="flex justify-between items-center mb-10">
+
+            <div>
+                <h1 class="text-4xl font-bold text-[#F7FFF7]">
+                    All Users
+                </h1>
+
+                <p class="text-[#CE96A6] mt-2">
+                    Manage your users from one place
+                </p>
+            </div>
+
+            <a
+                href="/"
+                class="px-6 py-3 rounded-xl bg-[#2F3061] text-white font-semibold hover:bg-[#CE84AD] transition-all"
+            >
+                + Create User
+            </a>
+
+        </div>
+
+        <!-- Cards Container -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+
+            <% if(users.length > 0){ %>
+                <% users.forEach(user =>{ %>
+                <!-- User Card -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+
+                <!-- User Image -->
+                <div class="h-72 overflow-hidden">
+                    <img
+                        src="<%= user.image %>"
+                        alt="User"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+
+                <!-- User Details -->
+                <div class="p-6">
+
+                    <h2 class="text-2xl font-bold text-[#2F3061]">
+                        <%= user.name %>
+                    </h2>
+
+                    <p class="text-gray-500 mt-2 break-all">
+                        <%= user.email %>
+                    </p>
+
+                    <!-- Actions -->
+                    <div class="flex gap-3 mt-6">
+
+                        <a
+                            href="/edit/<%= user._id %>"
+                            class="flex-1 text-center py-3 rounded-xl bg-[#CE84AD] text-white font-semibold hover:opacity-90 transition"
+                        >
+                            Edit User
+                        </a>
+
+                        <a
+                            href="/delete/<%= user._id %>"
+                            class="flex-1 text-center py-3 rounded-xl bg-red-500 text-white font-semibold hover:bg-red-600 transition"
+                        >
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <% }) %>
+           <% } else { %>
+            <p class="text-gray-500 text-center col-span-full">
+                No users found.
+            </p>
+            <% } %>
+        </div>
+
+
+    </div>
+
+</body>
+</html>

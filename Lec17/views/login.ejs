@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Login</title>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-[#0f172a] to-slate-900 flex items-center justify-center p-6 overflow-hidden">
+
+    <!-- Background Glow -->
+    <div class="absolute top-0 left-0 w-72 h-72 bg-indigo-600/30 blur-[120px] rounded-full"></div>
+    <div class="absolute bottom-0 right-0 w-80 h-80 bg-fuchsia-600/30 blur-[120px] rounded-full"></div>
+
+    <div class="relative w-full max-w-md">
+
+        <div class="backdrop-blur-2xl bg-white/5 border border-white/10 rounded-3xl p-10 shadow-2xl">
+
+            <div class="text-center mb-10">
+                <h1 class="text-4xl font-bold text-white">
+                    Welcome Back 👋
+                </h1>
+
+                <p class="text-gray-400 mt-3">
+                    Login to continue to your account.
+                </p>
+            </div>
+
+            <form action="/login" method="POST" class="space-y-6">
+
+                <!-- Email -->
+                <div class="relative">
+
+                    <input
+                        type="email"
+                        name="email"
+                        required
+                        placeholder=" "
+                        class="peer w-full rounded-xl border border-white/10 bg-white/5 px-5 pt-6 pb-2 text-white outline-none transition duration-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30">
+
+                    <label
+                        class="absolute left-5 top-4 text-gray-400 transition-all duration-300
+                        peer-placeholder-shown:top-5
+                        peer-placeholder-shown:text-base
+                        peer-focus:top-2
+                        peer-focus:text-xs
+                        peer-focus:text-indigo-400
+                        peer-valid:top-2
+                        peer-valid:text-xs">
+
+                        Email Address
+
+                    </label>
+
+                </div>
+
+                <!-- Password -->
+                <div class="relative">
+
+                    <input
+                        type="password"
+                        name="password"
+                        required
+                        placeholder=" "
+                        class="peer w-full rounded-xl border border-white/10 bg-white/5 px-5 pt-6 pb-2 text-white outline-none transition duration-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30">
+
+                    <label
+                        class="absolute left-5 top-4 text-gray-400 transition-all duration-300
+                        peer-placeholder-shown:top-5
+                        peer-placeholder-shown:text-base
+                        peer-focus:top-2
+                        peer-focus:text-xs
+                        peer-focus:text-indigo-400
+                        peer-valid:top-2
+                        peer-valid:text-xs">
+
+                        Password
+
+                    </label>
+
+                    <button
+                        type="button"
+                        class="absolute right-5 top-5 text-gray-400 hover:text-white transition">
+
+                        👁️
+
+                    </button>
+
+                </div>
+
+                <!-- Remember Me + Forgot Password -->
+                <div class="flex items-center justify-between text-sm">
+
+                    <label class="flex items-center gap-2 text-gray-400 cursor-pointer">
+                        <input type="checkbox" class="accent-indigo-500">
+                        Remember me
+                    </label>
+
+                    <a href="#" class="text-indigo-400 hover:text-indigo-300 transition">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <!-- Login Button -->
+                <button
+                    class="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 py-4 font-semibold text-white transition duration-300 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(99,102,241,0.45)] active:scale-95">
+
+                    <span class="relative z-10">
+                        Login →
+                    </span>
+
+                    <span class="absolute inset-0 -translate-x-full bg-white/20 transition duration-700 group-hover:translate-x-full"></span>
+
+                </button>
+
+            </form>
+
+            <!-- Footer -->
+            <div class="mt-8 text-center text-gray-400">
+
+                Don't have an account?
+
+                <a href="/register"
+                    class="text-indigo-400 hover:text-indigo-300 font-semibold transition">
+
+                    Create one
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

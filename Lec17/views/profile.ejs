@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-[#0f172a] to-slate-900 text-white">
+
+    <!-- Background Glow -->
+    <div class="fixed top-0 left-0 w-80 h-80 bg-indigo-600/20 blur-[130px] rounded-full"></div>
+    <div class="fixed bottom-0 right-0 w-96 h-96 bg-fuchsia-600/20 blur-[150px] rounded-full"></div>
+
+    <main class="relative max-w-5xl mx-auto px-6 py-14">
+
+        <!-- Greeting -->
+
+        <div class="mb-12">
+            <div class="flex gap-3" >
+
+                <div class="w-12 h-12 bg-red-500 rounded-md mt-2 overflow-hidden" >
+                    <img class="w-full h-full object-cover" src="./images/uploads/<%= user.profilepic  %>" alt="">
+                </div>
+    
+                <h1 class="text-5xl font-bold tracking-tight">
+    
+                    Hello,
+                    <span
+                        class="bg-gradient-to-r from-indigo-400 to-fuchsia-500 bg-clip-text text-transparent">
+    
+                       <%= user.name %>
+    
+                    </span>
+                    👋
+    
+                </h1>
+            </div>
+
+            <p class="text-gray-400 mt-3 text-lg">
+
+                Ready to share your next masterpiece?
+
+            </p>
+
+        </div>
+
+
+
+        <!-- Create Post -->
+
+        <section
+            class="backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl p-8 shadow-2xl">
+
+            <h2 class="text-2xl font-semibold mb-6">
+
+                Create a New Post
+
+            </h2>
+
+            <form action="/post" method="POST">
+
+                <textarea
+                    name="content"
+                    rows="7"
+                    placeholder="What's on your mind today?"
+                    class="w-full resize-none rounded-2xl border border-white/10 bg-white/5 p-6 text-white placeholder:text-gray-500 outline-none transition duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30"></textarea>
+
+                <button
+                    class="mt-6 group relative overflow-hidden rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-8 py-4 font-semibold transition duration-300 hover:scale-105 hover:shadow-[0_0_35px_rgba(99,102,241,0.45)]">
+
+                    <span class="relative z-10">
+
+                        Create New Post →
+
+                    </span>
+
+                    <span
+                        class="absolute inset-0 -translate-x-full bg-white/20 transition duration-700 group-hover:translate-x-full"></span>
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- Posts -->
+
+        <section class="mt-16">
+
+            <div class="flex items-center justify-between mb-8">
+
+                <h2 class="text-3xl font-bold">
+
+                    Your Posts
+
+                </h2>
+
+                <span
+                    class="rounded-full bg-indigo-500/20 px-4 py-2 text-indigo-300">
+
+                    10 Posts
+
+                </span>
+
+            </div>
+
+
+
+            <div class="space-y-8">
+
+                
+
+                <% user.posts.forEach(function (posts) { %>
+                    <article
+                    class="group rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 transition duration-300 hover:border-indigo-500/40 hover:-translate-y-1 hover:shadow-2xl">
+
+                    <div class="flex items-center justify-between">
+
+                        <div>
+
+                            <h3
+                                class="font-semibold text-xl text-indigo-300">
+
+                                <%= user.name %>
+
+                            </h3>
+
+                            <p class="text-sm text-gray-500 mt-1">
+
+                                <%= posts.date %>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <p
+                        class="mt-6 leading-8 text-gray-300 text-lg">
+
+                        <%= posts.content %>
+
+                    </p>
+
+
+
+                    <div
+                        class="mt-8 flex items-center gap-8 border-t border-white/10 pt-6">
+                        <small><%= posts.likes.length %></small>
+
+                        <a
+                            href="/like/<%= posts._id %>"
+                            class="font-medium text-pink-400 hover:text-pink-300 transition">
+
+                            <%= posts.likes.indexOf(user._id)===-1 ? "❤️ Like" : "👎🏻 Dislike" %> 
+
+                        </a>
+
+                        
+
+                        <a
+                            href="/edit/<%= posts.id %>"
+                            class="font-medium text-indigo-400 hover:text-indigo-300 transition">
+
+                            ✏️ Edit
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+               <% }) %>
+
+                
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
